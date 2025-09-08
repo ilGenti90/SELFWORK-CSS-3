@@ -1,0 +1,203 @@
+/* applica due font personalizzati, uno per il titolo e uno per il testo;
+applica un colore personalizzato ai titoli;
+inserire almeno un background-color (non importa dove, per ora è importante capire come funziona);
+inserire almeno un background-image;
+fai in modo che all’hover su un elemento con un background-color da te scelto il colore di sfondo cambi */
+
+/* Utilizza il file dell’esercitazione precedente e modificalo come segue:
+
+Prova ad affiancare una sezione, ad esempio il tag <aside>, al contenitore dell’articolo sfruttando le potenzialità del flexbox. Provate ad applicare, ad esempio, al contenitore dell’articolo una width del 60% ed all’<aside> un background-color tendente al giallo. 
+Modifica la navbar <nav> in modo tale che i link siano tutti allineati uno di fianco all’altro. Valutate se usare il display: inline-block; applicato ad ogni voce del menu oppure usare il display: flex; applicato all’elemento padre.
+Lavora solo sulle voci di menu principali (CORSI - GUIDE - WEBINAR - BLOG - CHI SIAMO - SEI UN'AZIENDA?). Non preoccuparti dei sotto menu.
+(OPZIONALE) Sfruttare lo pseudo selettore :hover per applicare un border-bottom alle voci del menu quando l’utente ci passa sopra il mouse.
+
+PS le immagini del “Leggi anche:” hanno una width di 300px. 
+ */
+
+
+/* Font per il testo generale */
+body {
+  font-family: "Saira", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+/* Font e colore per i titoli */
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Noto Sans Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+  color: rgba(117, 6, 6, 0.76); /* Colore personalizzato per i titoli */
+}
+
+.btn {
+  background-color: rgba(117, 6, 6, 0.76); /* Colore di sfondo personalizzato */
+  color: black;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: "Saira", sans-serif; /* Font per il testo del pulsante */
+  font-size: 18px;
+}
+
+body {
+  background-image: url(./media/5594016.jpg);
+   /* Immagine di sfondo */
+  background-size: cover;
+  background-position: center;
+}
+
+.btn:hover {
+  background-color: rgb(180, 250, 239); /* Cambia colore di sfondo al passaggio del mouse */
+  transition: all 0.3s ease; /* Transizione fluida per il cambio di colore */
+}
+
+.ring {
+  width: 20px; /* Imposta la larghezza dell'immagine della campanella */
+  height: auto; /* Mantiene le proporzioni dell'immagine */
+  margin-right: 20 px; /* Spazio tra l'immagine e il testo */
+}
+
+.banner {
+  padding: 10px;
+  font-size: 20px;
+  margin-bottom: auto; /* Spazio sotto il banner */
+}
+
+.logoaulab {
+  width: 50px; /* Imposta la larghezza del logo */
+  height: auto; /* Mantiene le proporzioni del logo */
+  margin-right: 20px; /* Spazio tra il logo e il testo */
+  margin-top: 20px;
+  align-self: start;
+}
+.immagine {
+  width: 300px; /* Imposta la larghezza delle immagini a 300px */
+  height: auto; 
+}
+
+.paragrafo {
+  height: 344px; /* Imposta un'altezza fissa per il paragrafo */
+}
+
+.flexbox {
+   display: flex; /* Attiva Flexbox */
+   justify-content: space-between; /* Spazia gli elementi ai lati opposti */
+   align-items: stretch;
+}
+
+article{
+  display: flex;
+  flex-direction: column; /* Dispone gli elementi in colonna */
+  justify-content: space-between; /* Spazio tra gli elementi */
+  align-items: stretch; /* Allinea gli elementi alla larghezza del contenitore */
+  width: 60%; /* Imposta la larghezza dell'articolo al 60% */
+  flex: 1; /* Permette all'articolo di crescere e occupare lo spazio disponibile */
+}
+
+aside {
+  background-color: rgba(255, 255, 0, 0.3); /* Colore di sfondo tendente al giallo */
+  padding: 20px;
+  margin-left: 20px; /* Spazio tra l'aside e l'articolo */
+  width: 40%; /* Imposta la larghezza dell'aside al 35% */
+  flex: 0 0 200px; /* Permette all'aside di crescere e occupare lo spazio disponibile */
+  border: 1px solid transparent; /* Border trasparente iniziale */
+  border-color: black; /* Colore del border */
+  height: auto;
+}
+
+.select {
+  margin-right: 20px; /* Spazio tra le voci del menu */
+  padding: 5px; /* Spazio interno per rendere il menu più grande */
+  font-family: "Saira", sans-serif; /* Font per il testo del menu */
+}
+
+.links {
+  display: inline-block; /* Attiva Flexbox per i link */
+  gap: 15px; /* Spazio tra i link */
+  margin-right: 20px; /* Spazio tra i link e il pulsante */
+  margin-bottom: 20px;
+  margin-top: 10px;
+}
+
+.link:hover {
+  border-bottom: 2px solid rgba(117, 6, 6, 0.76); /* Aggiunge un bordo inferiore al passaggio del mouse */
+  transform: scale3d(1.1, 1.1, 1.1); /* Effetto di ingrandimento al passaggio del mouse */
+  transition: all 0.15s ease; /* Transizione fluida per l'effetto */
+}
+.homeblog {
+  margin: 20px 0; /* Spazio sopra e sotto il testo */
+  font-size: 18px; /* Dimensione del testo */
+  color: black; /* Colore del testo */
+}
+
+    .freccia-su {
+      display: flex; /* Usa Flexbox per centrare l'immagine */
+      align-items:right; /* Allinea l'immagine a destra */
+      justify-content: right; /* Centra l'immagine orizzontalmente */
+        width: 30px; /* Larghezza della freccia */
+        height: 30px; /* Altezza della freccia */
+        position: fixed; /* Posizione fissa rispetto alla finestra del browser */
+        bottom: 20px; /* Posiziona la freccia 20px dal fondo della pagina */
+        right: 10px; /* Posiziona la freccia 20px dal lato destro della pagina */
+        
+        /* ... altre proprietà ... */
+        animation: muoviFrecciaSu 3s infinite alternate; /* Durata, ripetizione infinita, e movimento avanti/indietro */
+    }
+
+    @keyframes muoviFrecciaSu {
+        from { transform: translateY(0); }
+        to { transform: translateY(-40px); }
+    }
+
+    @media (max-width: 768px) {
+
+      
+      .logoaulab {
+        width: 40px; /* Riduce la larghezza del logo su schermi piccoli */
+        margin-top: 10px;
+      }
+
+      .links {
+        width: 400px; /* Imposta una larghezza fissa per i link su schermi piccoli */
+        display: flex; /* Usa Flexbox per i link */
+        flex-direction: column; /* Dispone i link in colonna su schermi piccoli */
+        gap: 10px; /* Spazio tra i link */
+        margin: 10px 0; /* Spazio sopra e sotto i link */
+      }
+        
+        
+    
+      .flexbox {
+        flex-direction: column; /* Dispone gli elementi in colonna su schermi piccoli */
+      }
+      
+      article{
+        width: 75%; /* Imposta la larghezza al 70% su schermi piccoli */
+        margin: 0; /* Rimuove i margini su schermi piccoli */
+      }
+
+      aside {
+        margin-top: 8px; /* Aggiunge spazio sopra l'aside su schermi piccoli */
+        width: 65%; /* Imposta la larghezza dell'aside al 75% su schermi piccoli */
+        margin-left: 0; /* Rimuove il margine sinistro su schermi piccoli */
+        
+       
+      }
+
+      aside p{
+        margin-left: 0%; /* Rimuove il margine sinistro su schermi piccoli */
+        text-align:left; /* Giustifica il testo all'interno dell'aside */
+        text-size-adjust: auto;
+       
+      }
+    }
+
+
+
+
