@@ -136,68 +136,80 @@ aside {
   color: black; /* Colore del testo */
 }
 
-    .freccia-su {
-      display: flex; /* Usa Flexbox per centrare l'immagine */
-      align-items:right; /* Allinea l'immagine a destra */
-      justify-content: right; /* Centra l'immagine orizzontalmente */
-        width: 30px; /* Larghezza della freccia */
-        height: 30px; /* Altezza della freccia */
-        position: fixed; /* Posizione fissa rispetto alla finestra del browser */
-        bottom: 20px; /* Posiziona la freccia 20px dal fondo della pagina */
-        right: 10px; /* Posiziona la freccia 20px dal lato destro della pagina */
-        
-        /* ... altre proprietà ... */
-        animation: muoviFrecciaSu 3s infinite alternate; /* Durata, ripetizione infinita, e movimento avanti/indietro */
-    }
+footer {
+  background-color: rgba(117, 6, 6, 0.76); /* Colore di sfondo del footer */
+  color: white; /* Colore del testo del footer */ 
+  display: flex; /* Usa Flexbox per il footer */
+  justify-content: space-around; /* Spazia gli elementi ai lati opposti */
+  align-items: center; /* Allinea gli elementi verticalmente al centro */
+  height: 30vh; /* Altezza del footer */
+  margin-top: 100px; /* Spazio sopra il footer */
+}
 
-    @keyframes muoviFrecciaSu {
-        from { transform: translateY(0); }
-        to { transform: translateY(-40px); }
-    }
-
-    @media (max-width: 768px) {
-
+/* animazione freccia */
+.imgicon{
+  width: 50px; /* Imposta la larghezza dell'icona */
+  height: 50px; /* Imposta l'altezza dell'icona */
+  animation-name: icon;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  top:80vh;
+  position: fixed;
+}
       
-      .logoaulab {
-        width: 40px; /* Riduce la larghezza del logo su schermi piccoli */
-        margin-top: 10px;
-      }
 
-      .links {
-        width: 400px; /* Imposta una larghezza fissa per i link su schermi piccoli */
-        display: flex; /* Usa Flexbox per i link */
-        flex-direction: column; /* Dispone i link in colonna su schermi piccoli */
-        gap: 10px; /* Spazio tra i link */
-        margin: 10px 0; /* Spazio sopra e sotto i link */
+    @keyframes icon {
+      0%{ 
+        transform: translateY(50px); 
+      }100% { 
+        transform: translateY(0px); 
       }
-        
-        
-    
-      .flexbox {
-        flex-direction: column; /* Dispone gli elementi in colonna su schermi piccoli */
       }
-      
-      article{
-        width: 75%; /* Imposta la larghezza al 70% su schermi piccoli */
-        margin: 0; /* Rimuove i margini su schermi piccoli */
-      }
+      /* fine animazione freccia */
 
-      aside {
-        margin-top: 8px; /* Aggiunge spazio sopra l'aside su schermi piccoli */
-        width: 65%; /* Imposta la larghezza dell'aside al 75% su schermi piccoli */
-        margin-left: 0; /* Rimuove il margine sinistro su schermi piccoli */
-        
-       
-      }
 
-      aside p{
-        margin-left: 0%; /* Rimuove il margine sinistro su schermi piccoli */
-        text-align:left; /* Giustifica il testo all'interno dell'aside */
-        text-size-adjust: auto;
-       
-      }
+/* Media query per schermi con larghezza massima di 1024px (tablet e smartphone) */
+
+@media screen and (max-width: 1024px) {
+  .flexbox {
+    flex-direction: column; /* Dispone gli elementi in colonna */
+    align-items: center; /* Centra gli elementi orizzontalmente */
+  }
+
+  article, aside {
+    width: 100%; /* Imposta la larghezza di articolo e aside al 100% */
+    margin: 0; /* Rimuove i margini */
+  }
+
+  .links {
+    flex-direction: column; /* Dispone i link in colonna */
+    align-items: center; /* Centra i link orizzontalmente */
+    gap: 10px; /* Riduce lo spazio tra i link */
+  }
+
+  .btn {
+    width: 100%; /* Imposta la larghezza del pulsante al 100% */
+    box-sizing: border-box; /* Include il padding nella larghezza totale */
+  }
+
+  footer{
+    flex-direction: column; /* Dispone gli elementi del footer in colonna */
+    height: auto; /* Rimuove l'altezza fissa del footer */
+    padding: 20px 0; /* Aggiunge padding sopra e sotto il footer */
+    margin-top: 40px; /* Riduce lo spazio sopra il footer */
+  }
+  
+
+  .paragrafo {
+    height: auto; /* Rimuove l'altezza fissa per il paragrafo */
+  }
+
+  aside{
+    margin-top: 20px; /* Aggiunge spazio sopra l'aside */
     }
 
-
-
-
+    .imgicon{
+      align-items: end; /* Allinea l'icona a destra */
+      right: 20px; /* Spazio dal bordo destro */
+    }
+}
